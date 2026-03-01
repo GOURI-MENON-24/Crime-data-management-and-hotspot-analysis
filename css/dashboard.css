@@ -87,7 +87,6 @@ button:hover {
     margin-right: 0.5rem;
 }
 
-.map-placeholder,
 .chart-placeholder {
     background: rgb(233, 233, 233);
     height: 300px;
@@ -106,4 +105,10 @@ button:hover {
 
 .contact-info p {
     margin: 0.5rem 0;
+}
+
+#map {
+    height: 420px;
+    width: 100%;
+    border-radius: 10px;
 }
