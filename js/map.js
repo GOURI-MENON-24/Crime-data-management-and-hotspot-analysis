@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const map = L.map("map").setView([9.9312, 76.2673], 12);
+    const map = L.map("map", { minZoom: 7, maxZoom: 18 }).setView([9.9312, 76.2673], 12);
 
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
         attribution: "OpenStreetMap Contributors"
