@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Crime Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header>
+    <h1>User Crime Dashboard</h1>
+    <nav>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- USER: REPORT CRIME -->
+    <section class="register-crime">
+        <h2>Report a Crime</h2>
+        <form>
+            <input type="text" placeholder="Crime Type" required>
+            <input type="text" placeholder="Location" required>
+            <input type="date" required>
+            <button type="submit">Submit Report</button>
+        </form>
+    </section>
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <h2>Search by Area</h2>
+        <input type="text" class="search-bar" placeholder="Enter area name...">
+        <button>Search</button>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <h2>Crime Hotspot Map</h2>
+        <div class="map-placeholder">
+            <p>Google Maps Integration Here</p>
+        </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="chart-section">
+        <div>
+            <h2>Crime Trend Analysis</h2>
+            <div class="chart-placeholder">Line Chart</div>
+        </div>
+        <div>
+            <h2>Crime Distribution</h2>
+            <div class="chart-placeholder">Pie Chart</div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section">
+        <h2>Emergency Contacts</h2>
+        <div class="contact-info">
+            <p><strong>Police:</strong> 100</p>
+            <p><strong>Fire:</strong> 101</p>
+            <p><strong>Ambulance:</strong> 108</p>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

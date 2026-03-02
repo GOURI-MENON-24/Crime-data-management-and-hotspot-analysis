@@ -19,10 +19,6 @@ header {
     align-items: center;
 }
 
-header a:hover {
-    color: white;
-}
-
 header h1 {
     font-size: 1.5rem;
 }
@@ -33,6 +29,10 @@ nav a {
     margin-left: 1rem;
 }
 
+nav a:hover {
+    color: white;
+}
+
 .container {
     max-width: 1200px;
     margin: 2rem auto;
@@ -40,30 +40,37 @@ nav a {
 }
 
 section {
-    background: rgb(255, 255, 255);
+    background: white;
     margin-bottom: 1.5rem;
     padding: 1.5rem;
     border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
 
 h2 {
     margin-bottom: 1rem;
-    color: rgb(51, 51, 51);
+    color: #333;
 }
 
-.register-crime form {
+/* FORMS */
+.register-crime form,
+.fir-form {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
 }
 
-.register-crime input {
+input, textarea {
     flex: 1;
     padding: 0.5rem;
-    border: 1px solid rgb(221, 221, 221);
+    border: 1px solid #ddd;
     border-radius: 4px;
     min-width: 150px;
+}
+
+textarea {
+    min-width: 100%;
+    resize: vertical;
 }
 
 button {
@@ -76,25 +83,27 @@ button {
 }
 
 button:hover {
-    background: rgba(11, 149, 173, 0.822);
+    background: rgba(11, 149, 173, 0.82);
 }
 
+/* SEARCH */
 .search-bar {
     width: 80%;
     padding: 0.5rem;
-    border: 1px solid rgb(221, 221, 221);
+    border: 1px solid #ddd;
     border-radius: 4px;
     margin-right: 0.5rem;
 }
 
+/* MAP & CHARTS */
 .map-placeholder,
 .chart-placeholder {
-    background: rgb(233, 233, 233);
+    background: #e9e9e9;
     height: 300px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px dashed rgb(153, 153, 153);
+    border: 2px dashed #999;
     border-radius: 4px;
 }
 
@@ -104,6 +113,7 @@ button:hover {
     gap: 1.5rem;
 }
 
+/* CONTACT */
 .contact-info p {
     margin: 0.5rem 0;
 }
