@@ -46,6 +46,23 @@ section {
     border-radius: 8px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+/* Crime Search Section */
+.crime-search-box {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.crime-search-box select,
+.crime-search-box input {
+    padding: 0.5rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.crime-search-box input {
+    flex: 1;
+}
 
 h2 {
     margin-bottom: 1rem;
@@ -95,6 +112,54 @@ button:hover {
     margin-right: 0.5rem;
 }
 
+
+/* SEARCH RESULTS TABLE */
+.search-results-section {
+    margin-top: 1.5rem;
+}
+
+.results-table-wrapper {
+    overflow-x: auto;
+}
+
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.results-table th,
+.results-table td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 0.95rem;
+}
+
+.results-table th {
+    background: rgb(11, 149, 173);
+    color: rgb(154, 240, 255);
+}
+
+.results-table tr:hover {
+    background: #f2f9fb;
+}
+
+/* STATUS COLORS */
+.status-reported {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.status-investigation {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.status-closed {
+    color: #16a34a;
+    font-weight: bold;
+}
+
 /* MAP & CHARTS */
 .map-placeholder,
 .chart-placeholder {
@@ -116,4 +181,13 @@ button:hover {
 /* CONTACT */
 .contact-info p {
     margin: 0.5rem 0;
+}
+
+
+.police-table {
+    font-size: 0.85rem;
+}
+
+.results-table-wrapper {
+    overflow-x: auto;
 }

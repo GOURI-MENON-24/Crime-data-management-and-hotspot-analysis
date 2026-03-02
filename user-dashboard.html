@@ -15,18 +15,52 @@
     </nav>
 </header>
 
+
+
 <main class="container">
 
-    <!-- USER: REPORT CRIME -->
-    <section class="register-crime">
-        <h2>Report a Crime</h2>
-        <form>
-            <input type="text" placeholder="Crime Type" required>
-            <input type="text" placeholder="Location" required>
-            <input type="date" required>
-            <button type="submit">Submit Report</button>
-        </form>
-    </section>
+    <!-- CRIME SEARCH (FILTER-BASED) -->
+<section class="crime-search-section">
+    <h2>Search Crime Records</h2>
+
+    <div class="crime-search-box">
+        <select id="crimeSearchFilter">
+            <option value="fir">FIR Number</option>
+            <option value="location">Location</option>
+            <option value="date">Date</option>
+        </select>
+
+        <input 
+            type="text" 
+            id="crimeSearchInput" 
+            placeholder="Enter FIR Number / Location / Date">
+
+        <button onclick="searchCrimeRecord()">Search</button>
+    </div>
+</section>
+
+<section class="search-results-section">
+    <h2>Search Results</h2>
+
+    <div class="results-table-wrapper">
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>FIR No</th>
+                    <th>Area Name</th>
+                    <th>Description</th>
+                    <th>Crime Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <!-- Results will be injected here -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
 
     <!-- SEARCH -->
     <section class="search-section">

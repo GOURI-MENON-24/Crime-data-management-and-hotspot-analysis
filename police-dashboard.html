@@ -18,18 +18,79 @@
 <main class="container">
 
     <!-- POLICE: FILE FIR -->
-    <section class="fir-section">
-        <h2>File FIR</h2>
-        <form class="fir-form">
-            <input type="text" placeholder="FIR Number" required>
-            <input type="text" placeholder="Crime Type" required>
-            <input type="text" placeholder="Location" required>
-            <input type="date" required>
-            <textarea placeholder="FIR Details"></textarea>
-            <button type="submit">Register FIR</button>
-        </form>
-    </section>
+<!-- FILE FIR -->
+<section class="fir-section">
+    <h2>File New FIR</h2>
 
+    <form id="firForm">
+        <input type="text" name="crime_id" placeholder="Crime ID" required>
+        <input type="text" name="fir_no" placeholder="FIR Number" required>
+        <input type="number" name="type_id" placeholder="Type ID" required>
+        <input type="number" name="station_id" placeholder="Station ID" required>
+        <input type="text" name="area_name" placeholder="Area Name" required>
+
+        <textarea name="description" placeholder="Crime Description" required></textarea>
+
+        <select name="status" required>
+            <option value="">Select Status</option>
+            <option value="REPORTED">REPORTED</option>
+            <option value="INVESTIGATION">INVESTIGATION</option>
+            <option value="CLOSED">CLOSED</option>
+        </select>
+
+        <input type="date" name="crime_date" required>
+
+        <button type="submit">Register FIR</button>
+    </form>
+</section>
+
+
+    <!-- CRIME SEARCH (FILTER-BASED) -->
+<section class="crime-search-section">
+    <h2>Search Crime Records</h2>
+
+    <div class="crime-search-box">
+        <select id="crimeSearchFilter">
+            <option value="fir">FIR Number</option>
+            <option value="location">Location</option>
+            <option value="date">Date</option>
+        </select>
+
+        <input 
+            type="text" 
+            id="crimeSearchInput" 
+            placeholder="Enter FIR Number / Location / Date">
+
+        <button onclick="searchCrimeRecord()">Search</button>
+    </div>
+</section>
+
+            <!-- SEARCH RESULTS -->
+<!-- POLICE SEARCH RESULTS -->
+<section class="search-results-section">
+    <h2>Crime Records (Full Details)</h2>
+
+    <div class="results-table-wrapper">
+        <table class="results-table police-table">
+            <thead>
+                <tr>
+                    <th>Crime ID</th>
+                    <th>FIR No</th>
+                    <th>Type ID</th>
+                    <th>Station ID</th>
+                    <th>Area Name</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Crime Date</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody id="policeResultsBody">
+                <!-- Police results injected here -->
+            </tbody>
+        </table>
+    </div>
+</section>
     <!-- SEARCH -->
     <section class="search-section">
         <h2>Search by Area</h2>
