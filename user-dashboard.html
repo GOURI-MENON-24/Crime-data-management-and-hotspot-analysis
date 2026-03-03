@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Crime Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header>
+    <h1>User Crime Dashboard</h1>
+    <nav>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+
+
+<main class="container">
+
+    <!-- CRIME SEARCH (FILTER-BASED) -->
+<section class="crime-search-section">
+    <h2>Search Crime Records</h2>
+
+    <div class="crime-search-box">
+        <select id="crimeSearchFilter">
+            <option value="fir">FIR Number</option>
+            <option value="location">Location</option>
+            <option value="date">Date</option>
+        </select>
+
+        <input 
+            type="text" 
+            id="crimeSearchInput" 
+            placeholder="Enter FIR Number / Location / Date">
+
+        <button onclick="searchCrimeRecord()">Search</button>
+    </div>
+</section>
+
+<section class="search-results-section">
+    <h2>Search Results</h2>
+
+    <div class="results-table-wrapper">
+        <table class="results-table">
+            <thead>
+                <tr>
+                    <th>FIR No</th>
+                    <th>Area Name</th>
+                    <th>Description</th>
+                    <th>Crime Date</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <!-- Results will be injected here -->
+            </tbody>
+        </table>
+    </div>
+</section>
+
+
+
+    <!-- SEARCH -->
+    <section class="search-section">
+        <h2>Search by Area</h2>
+        <input type="text" class="search-bar" placeholder="Enter area name...">
+        <button>Search</button>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <h2>Crime Hotspot Map</h2>
+        <div class="map-placeholder">
+            <p>Google Maps Integration Here</p>
+        </div>
+    </section>
+
+    <!-- CHARTS -->
+    <section class="chart-section">
+        <div>
+            <h2>Crime Trend Analysis</h2>
+            <div class="chart-placeholder">Line Chart</div>
+        </div>
+        <div>
+            <h2>Crime Distribution</h2>
+            <div class="chart-placeholder">Pie Chart</div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section">
+        <h2>Emergency Contacts</h2>
+        <div class="contact-info">
+            <p><strong>Police:</strong> 100</p>
+            <p><strong>Fire:</strong> 101</p>
+            <p><strong>Ambulance:</strong> 108</p>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>
