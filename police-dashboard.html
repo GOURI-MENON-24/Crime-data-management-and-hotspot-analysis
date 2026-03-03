@@ -1,133 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Police Crime Dashboard</title>
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
 </head>
-<body>
 
-<header>
-    <h1>Police Crime Dashboard</h1>
-    <nav>
-        <a href="login.html">Logout</a>
-    </nav>
-</header>
+<body data-page="police-dashboard">
 
-<main class="container">
+    <header>
+        <h1>Police Crime Dashboard</h1>
+        <nav>
+            <a href="#" data-action="logout">Logout</a>
+        </nav>
+    </header>
 
-    <!-- POLICE: FILE FIR -->
-<!-- FILE FIR -->
-<section class="fir-section">
-    <h2>File New FIR</h2>
+    <main class="container">
 
-    <form id="firForm">
-        <input type="text" name="crime_id" placeholder="Crime ID" required>
-        <input type="text" name="fir_no" placeholder="FIR Number" required>
-        <input type="number" name="type_id" placeholder="Type ID" required>
-        <input type="number" name="station_id" placeholder="Station ID" required>
-        <input type="text" name="area_name" placeholder="Area Name" required>
+        <!-- POLICE: FILE FIR -->
+        <!-- FILE FIR -->
+        <section class="fir-section">
+            <h2>File New FIR</h2>
 
-        <textarea name="description" placeholder="Crime Description" required></textarea>
+            <form id="firForm">
+                <input type="text" name="fir_no" placeholder="FIR Number" required>
 
-        <select name="status" required>
-            <option value="">Select Status</option>
-            <option value="REPORTED">REPORTED</option>
-            <option value="INVESTIGATION">INVESTIGATION</option>
-            <option value="CLOSED">CLOSED</option>
-        </select>
+                <select name="crime_type" required>
+                    <option value="">Select Crime Type</option>
+                    <option value="Theft">Theft</option>
+                    <option value="Burglary">Burglary</option>
+                    <option value="Assault">Assault</option>
+                    <option value="Fraud">Fraud</option>
+                    <option value="Snatching">Snatching</option>
+                    <option value="Robbery">Robbery</option>
+                    <option value="Other">Other</option>
+                </select>
 
-        <input type="date" name="crime_date" required>
+                <input type="text" name="area_name" placeholder="Area Name" required>
 
-        <button type="submit">Register FIR</button>
-    </form>
-</section>
+                <textarea name="description" placeholder="Crime Description" required></textarea>
 
+                <select name="status" required>
+                    <option value="">Select Status</option>
+                    <option value="REPORTED">REPORTED</option>
+                    <option value="INVESTIGATION">INVESTIGATION</option>
+                    <option value="CLOSED">CLOSED</option>
+                </select>
 
-    <!-- CRIME SEARCH (FILTER-BASED) -->
-<section class="crime-search-section">
-    <h2>Search Crime Records</h2>
+                <input type="date" name="crime_date" required>
 
-    <div class="crime-search-box">
-        <select id="crimeSearchFilter">
-            <option value="fir">FIR Number</option>
-            <option value="location">Location</option>
-            <option value="date">Date</option>
-        </select>
+                <button type="submit">Register FIR</button>
+            </form>
+        </section>
 
-        <input 
-            type="text" 
-            id="crimeSearchInput" 
-            placeholder="Enter FIR Number / Location / Date">
+        <section class="search-section">
+            <h2>Search by Area</h2>
+            <form id="areaSearchForm" class="area-search-form">
+                <input id="areaSearchInput" type="text" class="search-bar" placeholder="Enter area name...">
+                <button id="areaSearchBtn" type="submit">Search</button>
+            </form>
+            <p id="areaSearchMsg" class="search-msg"></p>
+        </section>
 
-        <button onclick="searchCrimeRecord()">Search</button>
-    </div>
-</section>
+        <section class="map-section">
+            <h2>Crime Hotspot Map</h2>
+            <div class="card">
+                <div id="map"></div>
+            </div>
+        </section>
 
-            <!-- SEARCH RESULTS -->
-<!-- POLICE SEARCH RESULTS -->
-<section class="search-results-section">
-    <h2>Crime Records (Full Details)</h2>
+    </main>
 
-    <div class="results-table-wrapper">
-        <table class="results-table police-table">
-            <thead>
-                <tr>
-                    <th>Crime ID</th>
-                    <th>FIR No</th>
-                    <th>Type ID</th>
-                    <th>Station ID</th>
-                    <th>Area Name</th>
-                    <th>Description</th>
-                    <th>Status</th>
-                    <th>Crime Date</th>
-                    <th>Created At</th>
-                </tr>
-            </thead>
-            <tbody id="policeResultsBody">
-                <!-- Police results injected here -->
-            </tbody>
-        </table>
-    </div>
-</section>
-    <!-- SEARCH -->
-    <section class="search-section">
-        <h2>Search by Area</h2>
-        <input type="text" class="search-bar" placeholder="Enter area name...">
-        <button>Search</button>
-    </section>
-
-    <!-- MAP -->
-    <section class="map-section">
-        <h2>Crime Hotspot Map</h2>
-        <div class="map-placeholder">
-            <p>Google Maps Integration Here</p>
-        </div>
-    </section>
-
-    <!-- CHARTS -->
-    <section class="chart-section">
-        <div>
-            <h2>Crime Trend Analysis</h2>
-            <div class="chart-placeholder">Line Chart</div>
-        </div>
-        <div>
-            <h2>Crime Distribution</h2>
-            <div class="chart-placeholder">Pie Chart</div>
-        </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="contact-section">
-        <h2>Department Contacts</h2>
-        <div class="contact-info">
-            <p><strong>Control Room:</strong> +91XXXXXXXXXX</p>
-            <p><strong>Emergency:</strong> 100</p>
-        </div>
-    </section>
-
-</main>
-
+    <script src="js/map.js"></script>
+    <script src="js/script.js"></script>
 </body>
+
 </html>
