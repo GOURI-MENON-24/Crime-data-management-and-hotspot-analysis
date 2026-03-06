@@ -1,6 +1,7 @@
 from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import mysql.connector
+import math
 
 app = Flask(__name__)
 CORS(app)
@@ -38,10 +39,10 @@ def register():
 
     try:
         cursor.execute(
-    "INSERT INTO user (username,password,role) VALUES (%s,%s,%s)",
-    (username, password, "USER")
-)
-        
+            "INSERT INTO user (username,password,role) VALUES (%s,%s,%s)",
+            (username, password, "USER")
+        )
+
         db.commit()
         return jsonify({"message": "Registered Successfully"})
     except:
@@ -63,13 +64,14 @@ def login():
 
     if user:
         return jsonify({
-    "message": "Login Successful",
-    "role": user["role"],
-    "station_id": user["station_id"]
-})
-        
+            "message": "Login Successful",
+            "role": user["role"],
+            "station_id": user["station_id"]
+        })
+
     else:
         return jsonify({"message": "Invalid Credentials"}), 401
+
 
 # ---------------- ADD CRIME ----------------
 @app.route("/add_crime", methods=["POST"])
@@ -83,7 +85,7 @@ def add_crime():
     status = data.get("status")
     crime_date = data.get("crime_date")
 
-    # 1️⃣ get type_id
+    # get type_id
     cursor.execute(
         "SELECT type_id FROM crime_type WHERE type_name=%s",
         (crime_type,)
@@ -95,7 +97,7 @@ def add_crime():
 
     type_id = type_row["type_id"]
 
-    # 2️⃣ get station coordinates
+    # get station coordinates
     station_id = 1
 
     cursor.execute(
@@ -110,7 +112,7 @@ def add_crime():
     latitude = station["latitude"]
     longitude = station["longitude"]
 
-    # 3️⃣ insert into crime table
+    # insert into crime table
     try:
         cursor.execute("""
             INSERT INTO crime
@@ -133,6 +135,8 @@ def add_crime():
 
     except mysql.connector.Error:
         return jsonify({"message": "FIR already exists"}), 400
+
+
 # ---------------- GET CRIMES ----------------
 @app.route("/get_crimes", methods=["GET"])
 def get_crimes():
@@ -157,6 +161,40 @@ def get_crimes():
     crimes = cursor.fetchall()
 
     return jsonify(crimes)
+
+
+# ---------------- NEAREST POLICE STATION ----------------
+@app.route("/nearest_station")
+def nearest_station():
+
+    lat = float(request.args.get("lat"))
+    lon = float(request.args.get("lon"))
+
+    cursor.execute("SELECT * FROM police_station")
+    stations = cursor.fetchall()
+
+    nearest = None
+    min_distance = 999999
+
+    for s in stations:
+
+        dist = math.sqrt(
+            (lat - float(s["latitude"]))**2 +
+            (lon - float(s["longitude"]))**2
+        )
+
+        if dist < min_distance:
+            min_distance = dist
+            nearest = s
+
+    if not nearest:
+        return jsonify({"error": "No station found"}), 404
+
+    return jsonify({
+        "name": nearest["station_name"],
+        "distance": min_distance * 111,
+        "contact": nearest["contact"]
+    })
 
 if __name__ == "__main__":
     app.run(debug=True)
